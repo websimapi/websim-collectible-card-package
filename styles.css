@@ -140,14 +140,14 @@ body {
     width: 300px;
     height: 300px;
     background: linear-gradient(to bottom, #a0a0a0, #c0c0c0);
-    transform: rotateX(90deg) translateZ(210px);
+    transform: rotateX(90deg) translateZ(150px);
 }
 
 .card-package-bottom {
     width: 300px;
     height: 300px;
     background: linear-gradient(to bottom, #c0c0c0, #a0a0a0);
-    transform: rotateX(-90deg) translateZ(210px);
+    transform: rotateX(-90deg) translateZ(150px);
 }
 
 .instructions {

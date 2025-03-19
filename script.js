@@ -47,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             rotation.x -= deltaMove.y * 0.5;
             
             // Limit rotation to prevent flipping too far
-            rotation.x = Math.max(-45, Math.min(45, rotation.x));
+            rotation.x = Math.max(-30, Math.min(30, rotation.x));
             
             updateRotation();
             
@@ -94,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
             rotation.x -= deltaMove.y * 0.5;
             
             // Limit rotation to prevent flipping too far
-            rotation.x = Math.max(-45, Math.min(45, rotation.x));
+            rotation.x = Math.max(-30, Math.min(30, rotation.x));
             
             updateRotation();
             

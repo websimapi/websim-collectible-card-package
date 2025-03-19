@@ -24,8 +24,8 @@ body {
 
 .card-package {
     position: relative;
-    width: 250px;
-    height: 350px;
+    width: 300px;
+    height: 420px;
     transform-style: preserve-3d;
     transform: rotateY(0deg) rotateX(0deg);
     transition: none;
@@ -54,7 +54,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 30px;
-    transform: translateZ(2px);
+    transform: translateZ(10px);
 }
 
 .package-shine {
@@ -100,7 +100,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    transform: translateZ(-2px) rotateY(180deg);
+    transform: translateZ(-10px) rotateY(180deg);
 }
 
 .package-barcode {
@@ -123,27 +123,27 @@ body {
 
 /* Side panels */
 .card-package-left {
-    width: 4px;
+    width: 20px;
     background: linear-gradient(to right, #a0a0a0, #c0c0c0);
-    transform: rotateY(-90deg) translateZ(125px);
+    transform: rotateY(-90deg) translateZ(150px);
 }
 
 .card-package-right {
-    width: 4px;
+    width: 20px;
     background: linear-gradient(to right, #c0c0c0, #a0a0a0);
-    transform: rotateY(90deg) translateZ(125px);
+    transform: rotateY(90deg) translateZ(150px);
 }
 
 .card-package-top {
-    height: 4px;
+    height: 20px;
     background: linear-gradient(to bottom, #a0a0a0, #c0c0c0);
-    transform: rotateX(90deg) translateZ(175px);
+    transform: rotateX(90deg) translateZ(210px);
 }
 
 .card-package-bottom {
-    height: 4px;
+    height: 20px;
     background: linear-gradient(to bottom, #c0c0c0, #a0a0a0);
-    transform: rotateX(-90deg) translateZ(175px);
+    transform: rotateX(-90deg) translateZ(210px);
 }
 
 .instructions {

@@ -1,0 +1,214 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: linear-gradient(135deg, #2c3e50, #1a1a2e);
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    perspective: 1000px;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.card-package {
+    position: relative;
+    width: 250px;
+    height: 350px;
+    transform-style: preserve-3d;
+    transform: rotateY(0deg);
+    transition: transform 0.5s ease;
+    cursor: grab;
+}
+
+.card-package-front,
+.card-package-back,
+.card-package-left,
+.card-package-right,
+.card-package-top,
+.card-package-bottom {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+}
+
+/* Front of package */
+.card-package-front {
+    background: linear-gradient(45deg, #c0c0c0, #e8e8e8, #c0c0c0);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px;
+    transform: translateZ(2px);
+}
+
+.package-shine {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.3) 0%,
+        rgba(255, 255, 255, 0) 50%,
+        rgba(255, 255, 255, 0.3) 100%
+    );
+    pointer-events: none;
+}
+
+.package-logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #333;
+    text-align: center;
+    letter-spacing: 2px;
+    margin-top: 30px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.package-emblem {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(45deg, #999, #ddd);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.3);
+}
+
+.package-emblem::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #a8a8a8, #d6d6d6);
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+.package-text {
+    font-size: 16px;
+    text-align: center;
+    color: #333;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+/* Back of package */
+.card-package-back {
+    background: linear-gradient(45deg, #c0c0c0, #d8d8d8, #c0c0c0);
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transform: translateZ(-2px) rotateY(180deg);
+}
+
+.package-barcode {
+    height: 70px;
+    width: 80%;
+    margin: 20px auto;
+    background: repeating-linear-gradient(
+        to right,
+        #000,
+        #000 3px,
+        #fff 3px,
+        #fff 6px,
+        #000 6px,
+        #000 9px,
+        #fff 9px,
+        #fff 12px
+    );
+    position: relative;
+}
+
+.package-info {
+    background: rgba(255, 255, 255, 0.7);
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.package-info p {
+    margin: 5px 0;
+    font-size: 12px;
+    color: #333;
+}
+
+.package-legal {
+    font-size: 8px;
+    text-align: center;
+    color: #666;
+    margin-top: 20px;
+}
+
+/* Side panels */
+.card-package-left {
+    width: 4px;
+    background: linear-gradient(to right, #a0a0a0, #c0c0c0);
+    transform: rotateY(-90deg) translateZ(125px);
+}
+
+.card-package-right {
+    width: 4px;
+    background: linear-gradient(to right, #c0c0c0, #a0a0a0);
+    transform: rotateY(90deg) translateZ(125px);
+}
+
+.card-package-top {
+    height: 4px;
+    background: linear-gradient(to bottom, #a0a0a0, #c0c0c0);
+    transform: rotateX(90deg) translateZ(175px);
+}
+
+.card-package-bottom {
+    height: 4px;
+    background: linear-gradient(to bottom, #c0c0c0, #a0a0a0);
+    transform: rotateX(-90deg) translateZ(175px);
+}
+
+.instructions {
+    color: #fff;
+    font-size: 14px;
+    text-align: center;
+    opacity: 0.7;
+}
+
+/* 3D hover effect */
+.card-package:active {
+    cursor: grabbing;
+}
+
+/* For the 3D rotation effect */
+@keyframes shine {
+    0% {
+        background-position: -100% -100%;
+    }
+    100% {
+        background-position: 200% 200%;
+    }
+}
+
+.package-shine {
+    background-size: 200% 200%;
+    animation: shine 3s linear infinite;
+}
+
